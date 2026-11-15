@@ -10,16 +10,23 @@ public class KeywordTrie {
     // One letter-position in the tree
     private static class Node {
         Map<Character, Node> children = new HashMap<>();
-        Node fail = null;                            // where to jump when the next letter doesn't match
-        List<String> outputs = new ArrayList<>();   // phrases that end here
+        Node fail = null;                              // where to jump when the next letter doesn't match
+        List<Integer> outputs = new ArrayList<>();    // ids of the phrases that end here
     }
 
     private final Node root = new Node();
+    private final List<String> phrases = new ArrayList<>();      // phrase text, by id
+    private final List<String> distortions = new ArrayList<>();  // distortion category, by id
 
     // Add a keyword, letter by letter
     public void addKeyword(String keyword, String distortion) {
+        String lower = keyword.toLowerCase();
+        int id = phrases.size();
+        phrases.add(lower);
+        distortions.add(distortion);
+
         Node current = root;
-        for (char c : keyword.toLowerCase().toCharArray()) {
+        for (char c : lower.toCharArray()) {
             Node next = current.children.get(c);
             if (next == null) {
                 next = new Node();
@@ -27,7 +34,11 @@ public class KeywordTrie {
             }
             current = next;
         }
-        current.outputs.add("\"" + keyword.toLowerCase() + "\" -> " + distortion);
+        current.outputs.add(id);
+    }
+
+    public int size() {
+        return phrases.size();
     }
 
     // Build failure links level by level (breadth-first)
@@ -57,7 +68,34 @@ public class KeywordTrie {
         }
     }
 
-    // Aho-Corasick search: ONE pass over the text
+    // Aho-Corasick search that returns whole-word matches only
+    public List<Match> search(String text) {
+        String lower = text.toLowerCase();
+        List<Match> matches = new ArrayList<>();
+        Node current = root;
+        for (int i = 0; i < lower.length(); i++) {
+            char c = lower.charAt(i);
+            while (current != root && !current.children.containsKey(c)) {
+                current = current.fail;
+            }
+            current = current.children.getOrDefault(c, root);
+            for (int id : current.outputs) {
+                int start = i - phrases.get(id).length() + 1;
+                if (isBoundary(lower, start - 1) && isBoundary(lower, i + 1)) {
+                    matches.add(new Match(phrases.get(id), distortions.get(id), start, i));
+                }
+            }
+        }
+        return matches;
+    }
+
+    // True if position is outside the text or not a letter/digit
+    private boolean isBoundary(String text, int position) {
+        return position < 0 || position >= text.length()
+                || !Character.isLetterOrDigit(text.charAt(position));
+    }
+
+    // Aho-Corasick search with a step counter (used by the benchmark)
     public int findAll(String text) {
         String lower = text.toLowerCase();
         Node current = root;
@@ -70,14 +108,14 @@ public class KeywordTrie {
             }
             current = current.children.getOrDefault(c, root);
             steps++;
-            for (String match : current.outputs) {
-                System.out.println("Found " + match);
+            for (int id : current.outputs) {
+                System.out.println("Found \"" + phrases.get(id) + "\" -> " + distortions.get(id));
             }
         }
         return steps;
     }
 
-    
+    // Old version: restart from every position (kept as a baseline)
     public int findAllNaive(String text) {
         String lower = text.toLowerCase();
         int steps = 0;
@@ -90,7 +128,8 @@ public class KeywordTrie {
                     break;
                 }
                 if (!current.outputs.isEmpty()) {
-                    System.out.println("Found " + current.outputs.get(0));
+                    int id = current.outputs.get(0);
+                    System.out.println("Found \"" + phrases.get(id) + "\" -> " + distortions.get(id));
                 }
             }
         }
