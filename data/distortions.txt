@@ -41,3 +41,5 @@ Personalization|blame myself
 Discounting the positive|just luck
 Discounting the positive|doesn't count
 Discounting the positive|anyone could
+Catastrophizing|my life is ruined
+Catastrophizing|everything is ruined

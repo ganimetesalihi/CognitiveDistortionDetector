@@ -1,3 +1,5 @@
 *.class
-history.txt
+out/
+data/history.txt
+
 
