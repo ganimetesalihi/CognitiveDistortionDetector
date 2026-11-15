@@ -1,0 +1,43 @@
+# Cognitive distortion trigger phrases
+# Format: Category|phrase
+Overgeneralization|always
+Overgeneralization|never
+Overgeneralization|nothing ever
+Overgeneralization|everything
+Overgeneralization|every time
+Overgeneralization|nobody
+Catastrophizing|ruined
+Catastrophizing|disaster
+Catastrophizing|the worst
+Catastrophizing|can't handle
+Catastrophizing|end of the world
+All-or-nothing thinking|completely
+All-or-nothing thinking|total failure
+All-or-nothing thinking|perfect
+All-or-nothing thinking|useless
+Mind reading|they think
+Mind reading|everyone thinks
+Mind reading|he thinks
+Mind reading|she thinks
+Mind reading|judging me
+Fortune telling|will never
+Fortune telling|going to fail
+Fortune telling|won't work
+Fortune telling|i just know
+Labeling|i am stupid
+Labeling|i'm an idiot
+Labeling|i am a failure
+Labeling|loser
+Should statements|should
+Should statements|must
+Should statements|have to
+Should statements|ought to
+Emotional reasoning|i feel like
+Emotional reasoning|i feel stupid
+Emotional reasoning|i feel worthless
+Personalization|my fault
+Personalization|because of me
+Personalization|blame myself
+Discounting the positive|just luck
+Discounting the positive|doesn't count
+Discounting the positive|anyone could
