@@ -1,3 +1,6 @@
+package bench;
+import detection.KeywordTrie;
+
 public class Benchmark {
     public static void main(String[] args) {
         // Long text: 2000 letters 'a', then one 'b'

@@ -1,3 +1,5 @@
+package detection;
+
 public class Match {
     private final String phrase;
     private final String distortion;
