@@ -2,6 +2,7 @@ package detection;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
@@ -42,6 +43,11 @@ public class KeywordTrie {
         return phrases.size();
     }
 
+        // All distortion categories, in the order they first appear in the phrase file
+    public List<String> categories() {
+        return new ArrayList<>(new LinkedHashSet<>(distortions));
+    }
+    
     // Build failure links level by level (breadth-first)
     public void buildFailureLinks() {
         Queue<Node> queue = new ArrayDeque<>();
