@@ -1,5 +1,7 @@
 *.class
 out/
 data/history.txt
+data/insight_state.txt
+bin/
 
 
