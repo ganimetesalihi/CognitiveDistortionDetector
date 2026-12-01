@@ -11,42 +11,51 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
 
-// Stores journal entries by date (several entries per day are allowed)
-// and saves them to a text file. Line format: date|distortion1;distortion2|text
+// The journal history: entries kept in a skip list ordered by date,
+// saved to a text file. Line format: date|distortion1;distortion2|text
 public class EntryHistory {
-    private final Map<LocalDate, List<Entry>> entries = new TreeMap<>();
-    private int count = 0;
+    private final SkipList entries = new SkipList();
 
     public void addEntry(Entry entry) {
-        entries.computeIfAbsent(entry.getDate(), d -> new ArrayList<>()).add(entry);
-        count++;
+        entries.add(entry);
     }
 
-    public void printAll() {
-        if (entries.isEmpty()) {
-            System.out.println("No entries yet.");
-            return;
-        }
-        for (List<Entry> day : entries.values()) {
-            for (Entry e : day) {
-                System.out.println(e);
-            }
-        }
+    public List<Entry> all() {
+        return entries.all();
+    }
+
+    public List<Entry> between(LocalDate from, LocalDate to) {
+        return entries.range(from, to);
     }
 
     public int size() {
-        return count;
+        return entries.size();
     }
 
-    // How many entries had each distortion as their strongest pattern
+    public void printAll() {
+        print(all());
+    }
+
+    public static void print(List<Entry> list) {
+        if (list.isEmpty()) {
+            System.out.println("No entries.");
+            return;
+        }
+        for (Entry e : list) {
+            System.out.println(e);
+        }
+    }
+
+    // How many entries contain each distortion
     public Map<String, Integer> countDistortions() {
         Map<String, Integer> counts = new LinkedHashMap<>();
-        for (List<Entry> day : entries.values()) {
-            for (Entry e : day) {
-                for (String d : e.getDistortions()) {
-                    counts.merge(d, 1, Integer::sum);
+        for (Entry e : all()) {
+            for (String d : e.getDistortions()) {
+                if (counts.containsKey(d)) {
+                    counts.put(d, counts.get(d) + 1);
+                } else {
+                    counts.put(d, 1);
                 }
             }
         }
@@ -55,14 +64,12 @@ public class EntryHistory {
 
     public void saveToFile(String fileName) throws IOException {
         List<String> lines = new ArrayList<>();
-        for (List<Entry> day : entries.values()) {
-            for (Entry e : day) {
-                // '|' separates the fields, so it must not appear inside the text
-                String text = e.getText().strip().replace("\r", "").replace("\n", " ").replace("|", "/");
-                lines.add(e.getDate() + "|" + String.join(";", e.getDistortions()) + "|" + text);
-            }
+        for (Entry e : all()) {
+            // '|' separates the fields, so it must not appear inside the text
+            String text = e.getText().strip().replace("\r", "").replace("\n", " ").replace("|", "/");
+            lines.add(e.getDate() + "|" + String.join(";", e.getDistortions()) + "|" + text);
         }
-        Files.write(Paths.get(fileName), lines);
+        SafeFile.write(fileName, lines);
     }
 
     // Reads entries back; bad lines are skipped.
@@ -76,11 +83,15 @@ public class EntryHistory {
             String[] parts = line.split("\\|", 3);
             try {
                 if (parts.length == 3) {
-                    List<String> found = parts[1].isBlank()
-                            ? List.of() : Arrays.asList(parts[1].split(";"));
+                    List<String> found = new ArrayList<>();
+                    if (!parts[1].isBlank()) {
+                        found = Arrays.asList(parts[1].split(";"));
+                    }
                     addEntry(new Entry(LocalDate.parse(parts[0]), parts[2], found));
                 } else if (parts.length == 2) {
                     addEntry(new Entry(LocalDate.parse(parts[0]), parts[1], List.of()));
+                } else if (!line.isBlank()) {
+                    System.out.println("Skipping a history line in the wrong format: " + line);
                 }
             } catch (DateTimeParseException ex) {
                 System.out.println("Skipping history line with a bad date: " + line);

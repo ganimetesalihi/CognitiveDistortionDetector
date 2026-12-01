@@ -1,10 +1,11 @@
 package storage;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 // One journal entry: when it was written, what it says,
-// and which distortion(s) the classifier found strongest.
+// and which distortions were detected in it (total of at least 1.0).
 public class Entry {
     private final LocalDate date;
     private final String text;
@@ -13,7 +14,7 @@ public class Entry {
     public Entry(LocalDate date, String text, List<String> distortions) {
         this.date = date;
         this.text = text;
-        this.distortions = List.copyOf(distortions);
+        this.distortions = new ArrayList<>(distortions);
     }
 
     public LocalDate getDate() { return date; }
@@ -22,7 +23,10 @@ public class Entry {
 
     @Override
     public String toString() {
-        String found = distortions.isEmpty() ? "none" : String.join(", ", distortions);
+        String found = "none";
+        if (!distortions.isEmpty()) {
+            found = String.join(", ", distortions);
+        }
         return date + ": " + text + "  [" + found + "]";
     }
 }

@@ -9,11 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/*  Picks one distortion to focus on per day, using stride scheduling.
-    Tickets = 1 + how many entries had that distortion, so frequent patterns
-    come up more often, but every pattern still gets a turn.
- T  he scheduler state is saved, so the choice stays the same during one day
-    and continues fairly on the next day. */
+import storage.SafeFile;
+
+// Picks one distortion to focus on per day, using stride scheduling.
+// Tickets = 1 + how many entries had that distortion, so frequent patterns
+// come up more often, but every pattern still gets a turn.
+// The scheduler state is saved, so the choice stays the same during one day
+// and continues fairly on the next day.
 public class DailyInsight {
 
     private final StrideScheduler scheduler = new StrideScheduler();
@@ -54,7 +56,7 @@ public class DailyInsight {
         for (String c : scheduler.getTickets().keySet()) {
             lines.add("pass|" + c + "|" + scheduler.getPass(c));
         }
-        Files.write(Paths.get(fileName), lines);
+        SafeFile.write(fileName, lines);
     }
 
     public void load(String fileName) throws IOException {
