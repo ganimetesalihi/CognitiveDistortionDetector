@@ -1,4 +1,5 @@
 package detection;
+
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -43,11 +44,11 @@ public class KeywordTrie {
         return phrases.size();
     }
 
-        // All distortion categories, in the order they first appear in the phrase file
+    // All distortion categories, in the order they first appear in the phrase file
     public List<String> categories() {
         return new ArrayList<>(new LinkedHashSet<>(distortions));
     }
-    
+
     // Build failure links level by level (breadth-first)
     public void buildFailureLinks() {
         Queue<Node> queue = new ArrayDeque<>();
@@ -77,7 +78,8 @@ public class KeywordTrie {
 
     // Aho-Corasick search that returns whole-word matches only
     public List<Match> search(String text) {
-        String lower = text.toLowerCase();
+        // lower case and straight apostrophes; both keep the length, so positions stay correct
+        String lower = text.toLowerCase().replace('\u2019', '\'');
         List<Match> matches = new ArrayList<>();
         Node current = root;
         for (int i = 0; i < lower.length(); i++) {
@@ -100,6 +102,22 @@ public class KeywordTrie {
     private boolean isBoundary(String text, int position) {
         return position < 0 || position >= text.length()
                 || !Character.isLetterOrDigit(text.charAt(position));
+    }
+
+    // Counts all matches (without the whole-word check), used to compare algorithms
+    public int countAll(String text) {
+        String lower = text.toLowerCase();
+        Node current = root;
+        int count = 0;
+        for (int i = 0; i < lower.length(); i++) {
+            char c = lower.charAt(i);
+            while (current != root && !current.children.containsKey(c)) {
+                current = current.fail;
+            }
+            current = current.children.getOrDefault(c, root);
+            count += current.outputs.size();
+        }
+        return count;
     }
 
     // Aho-Corasick search with a step counter (used by the benchmark)

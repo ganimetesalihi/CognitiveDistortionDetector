@@ -10,7 +10,7 @@ public class AbsoluteWordRule extends DistortionRule {
 
     private static final Set<String> ABSOLUTES = Set.of(
             "always", "never", "everything", "nothing ever", "every time",
-            "nobody", "everyone thinks", "completely");
+            "nobody", "everyone", "no one ever", "all the time", "everyone thinks", "completely");
 
     @Override
     public boolean appliesTo(Match m, String text) {
@@ -19,9 +19,14 @@ public class AbsoluteWordRule extends DistortionRule {
 
     @Override
     public double score(Match m, String text) {
-        String sentence = sentenceOf(m, text);
-        boolean aboutSelf = sentence.matches(".*\\b(i|me|my|myself)\\b.*");
-        return aboutSelf ? 1.5 : 0.5;
+        // split the sentence into words and look for I, me, my or myself
+        String[] words = sentenceOf(m, text).replace('\u2019', '\'').split("[^a-z']+");
+        for (String w : words) {
+            if (w.equals("i") || w.equals("i'm") || w.equals("me") || w.equals("my") || w.equals("myself")) {
+                return 1.5;   // the writer talks about themselves
+            }
+        }
+        return 0.5;
     }
 
     @Override
