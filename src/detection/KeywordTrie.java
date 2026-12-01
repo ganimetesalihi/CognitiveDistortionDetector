@@ -13,13 +13,13 @@ public class KeywordTrie {
     // One letter-position in the tree
     private static class Node {
         Map<Character, Node> children = new HashMap<>();
-        Node fail = null;                              // where to jump when the next letter doesn't match
-        List<Integer> outputs = new ArrayList<>();    // ids of the phrases that end here
+        Node fail = null; // where to jump when the next letter doesn't match
+        List<Integer> outputs = new ArrayList<>(); // ids of the phrases that end here
     }
 
     private final Node root = new Node();
-    private final List<String> phrases = new ArrayList<>();      // phrase text, by id
-    private final List<String> distortions = new ArrayList<>();  // distortion category, by id
+    private final List<String> phrases = new ArrayList<>(); // phrase text, by id
+    private final List<String> distortions = new ArrayList<>(); // distortion category, by id
 
     // Add a keyword, letter by letter
     public void addKeyword(String keyword, String distortion) {
@@ -67,7 +67,11 @@ public class KeywordTrie {
                 while (f != null && !f.children.containsKey(c)) {
                     f = f.fail;
                 }
-                child.fail = (f == null) ? root : f.children.get(c);
+                if (f == null) {
+                    child.fail = root;
+                } else {
+                    child.fail = f.children.get(c);
+                }
 
                 // Phrases that end at the fail node also end here
                 child.outputs.addAll(child.fail.outputs);
@@ -78,7 +82,8 @@ public class KeywordTrie {
 
     // Aho-Corasick search that returns whole-word matches only
     public List<Match> search(String text) {
-        // lower case and straight apostrophes; both keep the length, so positions stay correct
+        // lower case and straight apostrophes; both keep the length, so positions stay
+        // correct
         String lower = text.toLowerCase().replace('\u2019', '\'');
         List<Match> matches = new ArrayList<>();
         Node current = root;
