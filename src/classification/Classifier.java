@@ -22,15 +22,27 @@ public class Classifier {
             new AbsoluteWordRule(),
             new KeywordRule());
 
-    // Scores every match, prints how each was judged, returns the total per category
+    // Scores every match and returns the total per category
     public Map<String, Double> classify(String text, List<Match> matches) {
+        return classify(text, matches, false);
+    }
+
+    // Same, and if 'print' is true, also shows how each phrase was judged
+    public Map<String, Double> classify(String text, List<Match> matches, boolean print) {
         Map<String, Double> totals = new LinkedHashMap<>();
         for (Match m : removeCovered(matches)) {
             DistortionRule rule = ruleFor(m, text);
             double s = rule.score(m, text);
-            System.out.printf("  %-22s %-26s %.2f (%s)%n",
-                    "\"" + m.getPhrase() + "\"", m.getDistortion(), s, rule.name());
-            totals.merge(m.getDistortion(), s, Double::sum);
+            if (print) {
+                System.out.printf("  %-22s %-30s %.2f (%s)%n",
+                        "\"" + m.getPhrase() + "\"", m.getDistortion(), s, rule.name());
+            }
+            String category = m.getDistortion();
+            if (totals.containsKey(category)) {
+                totals.put(category, totals.get(category) + s);
+            } else {
+                totals.put(category, s);
+            }
         }
         return totals;
     }
@@ -49,6 +61,17 @@ public class Classifier {
             }
         }
         return best;
+    }
+
+    // All categories whose total reaches the minimum score (saved with the entry)
+    public List<String> detected(Map<String, Double> totals) {
+        List<String> result = new ArrayList<>();
+        for (Map.Entry<String, Double> e : totals.entrySet()) {
+            if (e.getValue() >= MIN_SCORE - 1e-9) {
+                result.add(e.getKey());
+            }
+        }
+        return result;
     }
 
     private DistortionRule ruleFor(Match m, String text) {
