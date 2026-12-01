@@ -1,45 +1,159 @@
-# Cognitive distortion trigger phrases
-# Format: Category|phrase
+# Cognitive distortion trigger phrases (categories adapted from Burns [2])
+# Format: Category|phrase   (lower case; lines starting with # are comments)
+
+All-or-nothing thinking|completely
+All-or-nothing thinking|total failure
+All-or-nothing thinking|complete failure
+All-or-nothing thinking|is a failure
+All-or-nothing thinking|perfect
+All-or-nothing thinking|perfectly
+All-or-nothing thinking|useless
+All-or-nothing thinking|totally useless
+All-or-nothing thinking|worthless
+All-or-nothing thinking|a complete waste
+All-or-nothing thinking|a waste of time
+All-or-nothing thinking|ruined everything
+All-or-nothing thinking|all or nothing
+All-or-nothing thinking|no point at all
+All-or-nothing thinking|if it's not perfect
+
 Overgeneralization|always
 Overgeneralization|never
 Overgeneralization|nothing ever
 Overgeneralization|everything
 Overgeneralization|every time
 Overgeneralization|nobody
-Catastrophizing|ruined
-Catastrophizing|disaster
-Catastrophizing|the worst
-Catastrophizing|can't handle
-Catastrophizing|end of the world
-All-or-nothing thinking|completely
-All-or-nothing thinking|total failure
-All-or-nothing thinking|perfect
-All-or-nothing thinking|useless
-Mind reading|they think
-Mind reading|everyone thinks
-Mind reading|he thinks
-Mind reading|she thinks
-Mind reading|judging me
-Fortune telling|will never
-Fortune telling|going to fail
-Fortune telling|won't work
-Fortune telling|i just know
-Labeling|i am stupid
-Labeling|i'm an idiot
-Labeling|i am a failure
-Labeling|loser
-Should statements|should
-Should statements|must
-Should statements|have to
-Should statements|ought to
+Overgeneralization|everyone
+Overgeneralization|no one ever
+Overgeneralization|all the time
+Overgeneralization|nothing goes right
+Overgeneralization|nothing ever works
+Overgeneralization|nothing is working
+Overgeneralization|this always happens
+Overgeneralization|everybody hates me
+Overgeneralization|nobody likes me
+Overgeneralization|i always fail
+
+Mental filter|all i can think about
+Mental filter|can't stop thinking about
+Mental filter|the only thing i remember
+Mental filter|only the bad
+Mental filter|the one mistake
+Mental filter|one bad thing
+Mental filter|nothing good happened
+Mental filter|all i see is
+Mental filter|i keep thinking about
+Mental filter|i can't get over
+Mental filter|focus on the bad
+Mental filter|the whole day was ruined
+Mental filter|ruined the whole day
+Mental filter|but all i
+
+Disqualifying the positive|just luck
+Disqualifying the positive|only luck
+Disqualifying the positive|i just got lucky
+Disqualifying the positive|doesn't count
+Disqualifying the positive|didn't count
+Disqualifying the positive|anyone could
+Disqualifying the positive|anyone could have done
+Disqualifying the positive|they were just being nice
+Disqualifying the positive|they felt sorry for me
+Disqualifying the positive|only said
+Disqualifying the positive|it was nothing
+Disqualifying the positive|they had to say that
+Disqualifying the positive|it was easy anyway
+Disqualifying the positive|that doesn't mean anything
+Disqualifying the positive|only because
+
+Jumping to conclusions|they think
+Jumping to conclusions|everyone thinks
+Jumping to conclusions|he thinks
+Jumping to conclusions|she thinks
+Jumping to conclusions|they must think
+Jumping to conclusions|she must be angry
+Jumping to conclusions|he must be angry
+Jumping to conclusions|they must be angry
+Jumping to conclusions|they hate me
+Jumping to conclusions|judging me
+Jumping to conclusions|will never
+Jumping to conclusions|going to fail
+Jumping to conclusions|i'm going to fail
+Jumping to conclusions|won't work
+Jumping to conclusions|i just know
+Jumping to conclusions|it will go wrong
+Jumping to conclusions|they will laugh at me
+
+Magnification / minimization|ruined
+Magnification / minimization|disaster
+Magnification / minimization|the worst
+Magnification / minimization|can't handle
+Magnification / minimization|end of the world
+Magnification / minimization|my life is ruined
+Magnification / minimization|my whole life is ruined
+Magnification / minimization|everything is ruined
+Magnification / minimization|catastrophe
+Magnification / minimization|unbearable
+Magnification / minimization|i can't stand it
+Magnification / minimization|horrible
+Magnification / minimization|terrible
+Magnification / minimization|a nightmare
+Magnification / minimization|it's over
+
 Emotional reasoning|i feel like
 Emotional reasoning|i feel stupid
 Emotional reasoning|i feel worthless
+Emotional reasoning|i feel like a failure
+Emotional reasoning|i feel useless
+Emotional reasoning|i feel so dumb
+Emotional reasoning|i feel ugly
+Emotional reasoning|i feel hopeless
+Emotional reasoning|it feels like
+Emotional reasoning|so i must be
+Emotional reasoning|because i feel
+Emotional reasoning|my feelings tell me
+Emotional reasoning|i feel guilty so
+
+Should statements|should
+Should statements|shouldn't
+Should statements|must
+Should statements|have to
+Should statements|ought to
+Should statements|should have
+Should statements|i should have
+Should statements|shouldn't have
+Should statements|supposed to
+Should statements|i need to be
+Should statements|i have to be perfect
+Should statements|i should always
+Should statements|i should never
+
+Labeling|i am stupid
+Labeling|i'm stupid
+Labeling|i'm an idiot
+Labeling|i am an idiot
+Labeling|i am a failure
+Labeling|i'm a failure
+Labeling|loser
+Labeling|i'm such a loser
+Labeling|i'm worthless
+Labeling|i am worthless
+Labeling|i'm pathetic
+Labeling|i'm useless
+Labeling|i'm a disappointment
+Labeling|i'm hopeless
+Labeling|he is an idiot
+Labeling|she is so stupid
+
 Personalization|my fault
+Personalization|it's my fault
 Personalization|because of me
 Personalization|blame myself
-Discounting the positive|just luck
-Discounting the positive|doesn't count
-Discounting the positive|anyone could
-Catastrophizing|my life is ruined
-Catastrophizing|everything is ruined
+Personalization|i blame myself
+Personalization|i caused
+Personalization|i ruined it
+Personalization|if only i had
+Personalization|i should have stopped
+Personalization|i'm responsible
+Personalization|i let everyone down
+Personalization|it's all on me
+Personalization|i always ruin

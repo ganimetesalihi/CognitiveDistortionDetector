@@ -1,11 +1,11 @@
 # One reflection tip per distortion. Format: Category|tip
-Overgeneralization|Words like "always" and "never" turn one event into a rule. Ask: can I remember a time when this was not true?
-Catastrophizing|Ask: what is the most likely outcome, not the worst one? How would I cope if it happened?
 All-or-nothing thinking|Look for the middle ground: is there a result between perfect and total failure?
-Mind reading|You cannot know what others think. Ask: what evidence do I actually have?
-Fortune telling|Predictions are not facts. Ask: what else could happen?
-Labeling|One mistake does not define a person. Describe what happened instead of labeling yourself.
-Should statements|Try replacing "I should" with "I would like to" and notice how it feels.
+Overgeneralization|Words like "always" and "never" turn one event into a rule. Ask: can I remember a time when this was not true?
+Mental filter|Write down three things that went well today, next to the one that did not.
+Disqualifying the positive|Write down one good thing you did today and let it count.
+Jumping to conclusions|You cannot know what others think or what will happen. Ask: what evidence do I actually have?
+Magnification / minimization|Ask: what is the most likely outcome, not the worst one? How would I cope if it happened?
 Emotional reasoning|Feelings are real, but they are not proof. Ask: what are the facts?
+Should statements|Try replacing "I should" with "I would like to" and notice how it feels.
+Labeling|One mistake does not define a person. Describe what happened instead of labeling yourself.
 Personalization|Many things are outside your control. List the other factors that played a role.
-Discounting the positive|Write down one good thing you did today and let it count.
